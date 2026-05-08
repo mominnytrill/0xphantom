@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { mockDb } from '@/lib/mock-db'
+import { prisma } from '@/lib/prisma'
 
 export async function POST(request: NextRequest) {
   try {
@@ -12,10 +12,12 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const savedMessage = await mockDb.message.create({
-      name,
-      email,
-      message,
+    const savedMessage = await prisma.message.create({
+      data: {
+        name,
+        email,
+        message,
+      },
     })
 
     return NextResponse.json(
@@ -33,7 +35,9 @@ export async function POST(request: NextRequest) {
 
 export async function GET() {
   try {
-    const messages = await mockDb.message.findMany()
+    const messages = await prisma.message.findMany({
+      orderBy: { createdAt: 'desc' },
+    })
 
     return NextResponse.json(messages)
   } catch (error) {

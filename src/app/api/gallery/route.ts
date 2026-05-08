@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { mockDb } from '@/lib/mock-db'
+import { prisma } from '@/lib/prisma'
 
 export async function GET() {
   try {
-    const galleryItems = await mockDb.galleryItem.findMany()
+    const galleryItems = await prisma.galleryItem.findMany({
+      orderBy: { createdAt: 'desc' },
+    })
 
     return NextResponse.json(galleryItems)
   } catch (error) {
@@ -26,10 +28,12 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const galleryItem = await mockDb.galleryItem.create({
-      title,
-      imageUrl,
-      publicId,
+    const galleryItem = await prisma.galleryItem.create({
+      data: {
+        title,
+        imageUrl,
+        publicId,
+      },
     })
 
     return NextResponse.json(galleryItem, { status: 201 })
@@ -53,7 +57,9 @@ export async function DELETE(request: NextRequest) {
       )
     }
 
-    await mockDb.galleryItem.delete({ where: { id } })
+    await prisma.galleryItem.delete({
+      where: { id },
+    })
 
     return NextResponse.json({ message: 'Gallery item deleted successfully' })
   } catch (error) {
