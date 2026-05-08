@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono, Cinzel } from "next/font/google";
+import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
+import Navbar from "@/components/Navbar";
+import Cursor from "@/components/Cursor";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "The Oasis | Art Reimagined",
+  description: "A sanctuary for contemporary art and digital expression.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} antialiased bg-[#F5F2ED] text-[#2C2C2C]`}>
+        <SmoothScroll>
+          <Cursor />
+          <Navbar />
+          <main className="min-h-screen">
+            {children}
+          </main>
+        </SmoothScroll>
+      </body>
+    </html>
+  );
+}

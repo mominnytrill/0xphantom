@@ -1,0 +1,37 @@
+
+> oasis-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+✓ Ready in 525ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+○ Compiling / ...
+⨯ ./src/components/SmoothScroll.tsx:3:10
+You're importing a module that depends on `useEffect` into a React Server Component module. This API is only available in Client Components. To fix, mark the file (or its parent) with the `"use client"` directive.
+    Learn more: https://nextjs.org/docs/app/api-reference/directives/use-client
+  [90m1 |[0m [32m"use strict"[0m;
+  [90m2 |[0m
+[31m[1m>[0m [90m3 |[0m [36mimport[0m { useEffect } [36mfrom[0m [32m"react"[0m;
+  [90m  |[0m          [31m[1m^^^^^^^^^[0m
+  [90m4 |[0m [36mimport[0m [33mLenis[0m [36mfrom[0m [32m"lenis"[0m;
+  [90m5 |[0m
+  [90m6 |[0m [36mexport[0m [36mdefault[0m [36mfunction[0m [33mSmoothScroll[0m({ children }: { children: [33mReact[0m.[33mReactNode[0m }) {
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/SmoothScroll.tsx
+    ./src/app/layout.tsx
+
+
+ HEAD / 500 in 8.1s (next.js: 7.7s, application-code: 365ms)
+✓ Compiled in 243ms
+ HEAD / 200 in 766ms (next.js: 284ms, application-code: 482ms)
