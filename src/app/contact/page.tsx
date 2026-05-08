@@ -1,8 +1,46 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useState } from "react";
 
 export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: ""
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus("idle");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setSubmitStatus("success");
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        setSubmitStatus("error");
+      }
+    } catch (error) {
+      setSubmitStatus("error");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
   return (
     <div className="pt-32 pb-20 px-6 min-h-screen flex flex-col justify-center">
       <section className="container mx-auto">
@@ -31,24 +69,53 @@ export default function Contact() {
               </div>
             </div>
 
-            <form className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
               <input 
                 type="text" 
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
                 placeholder="Name" 
                 className="w-full bg-transparent border-b border-[#2C2C2C]/20 py-4 focus:outline-none focus:border-[#2C2C2C] transition-colors"
+                required
               />
               <input 
                 type="email" 
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
                 placeholder="Email" 
                 className="w-full bg-transparent border-b border-[#2C2C2C]/20 py-4 focus:outline-none focus:border-[#2C2C2C] transition-colors"
+                required
               />
               <textarea 
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
                 placeholder="Message" 
                 rows={4}
-                className="w-full bg-transparent border-b border-[#2C2C2C]/20 py-4 focus:outline-none focus:border-[#2C2C2C] transition-colors"
+                className="w-full bg-transparent border-b border-[#2C2C2C]/20 py-4 focus:outline-none focus:border-[#2C2C2C] transition-colors resize-none"
+                required
               ></textarea>
-              <button className="bg-[#2C2C2C] text-white px-12 py-4 uppercase tracking-widest hover:bg-[#D4A373] transition-colors">
-                Send Message
+              
+              {submitStatus === "success" && (
+                <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg">
+                  Message sent successfully!
+                </div>
+              )}
+              
+              {submitStatus === "error" && (
+                <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+                  Failed to send message. Please try again.
+                </div>
+              )}
+              
+              <button 
+                type="submit"
+                disabled={isSubmitting}
+                className="bg-[#2C2C2C] text-white px-12 py-4 uppercase tracking-widest hover:bg-[#D4A373] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? "Sending..." : "Send Message"}
               </button>
             </form>
           </div>
