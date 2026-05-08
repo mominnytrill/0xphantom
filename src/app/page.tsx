@@ -15,7 +15,7 @@ export default function Home() {
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
             className="text-[15vw] md:text-[12vw] leading-none font-bold uppercase"
           >
-            the<br />oasis
+            THE<br />OASIS
           </motion.h1>
           <motion.div 
             initial={{ opacity: 0 }}
