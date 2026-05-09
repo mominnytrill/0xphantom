@@ -25,18 +25,13 @@ I try to escape this digital realm and find solace in the tangible world of art 
             </div>
           </div>
           <div className="relative">
-            <motion.div 
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 1 }}
-              className="aspect-[3/4] bg-[#D4A373] rounded-sm overflow-hidden"
-            >
+            <div className="aspect-[3/4] bg-[#D4A373] rounded-sm overflow-hidden">
               <img 
                 src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&q=80&w=1000" 
                 alt="Studio"
                 className="w-full h-full object-cover mix-blend-multiply opacity-80"
               />
-            </motion.div>
+            </div>
             <div className="absolute -bottom-10 -left-10 bg-[#2C2C2C] p-8 text-white max-w-[200px]">
               <p className="text-xs uppercase tracking-widest leading-loose">
                 "Art is the only way to run away without leaving home." — Twyla Tharp
