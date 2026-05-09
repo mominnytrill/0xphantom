@@ -1,16 +1,39 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    message: ""
+    message: "",
+    // Anti-bot fields
+    confirm_email: "", // Honeypot
+    website: "", // Another honeypot
+    human_check: "", // Simple math question
+    form_timestamp: "", // Timestamp validation
+    csrf_token: "" // CSRF protection
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [mathQuestion, setMathQuestion] = useState({ num1: 0, num2: 0, answer: 0 });
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Initialize anti-bot measures
+  useEffect(() => {
+    // Generate math question
+    const num1 = Math.floor(Math.random() * 10) + 1;
+    const num2 = Math.floor(Math.random() * 10) + 1;
+    setMathQuestion({ num1, num2, answer: num1 + num2 });
+    
+    // Set timestamp
+    setFormData(prev => ({ ...prev, form_timestamp: Date.now().toString() }));
+    
+    // Generate CSRF token
+    const token = btoa(Date.now().toString() + Math.random().toString(36).substring(2));
+    setFormData(prev => ({ ...prev, csrf_token: token }));
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,7 +49,16 @@ export default function Contact() {
 
       if (response.ok) {
         setSubmitStatus("success");
-        setFormData({ name: "", email: "", message: "" });
+        setFormData({ 
+          name: "", 
+          email: "", 
+          message: "",
+          confirm_email: "",
+          website: "",
+          human_check: "",
+          form_timestamp: Date.now().toString(),
+          csrf_token: btoa(Date.now().toString() + Math.random().toString(36).substring(2))
+        });
       } else {
         setSubmitStatus("error");
       }
@@ -69,7 +101,31 @@ export default function Contact() {
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} ref={formRef} className="space-y-6">
+              {/* Honeypot fields - hidden from humans but visible to bots */}
+              <input 
+                type="text" 
+                name="confirm_email"
+                value={formData.confirm_email}
+                onChange={handleChange}
+                placeholder="Confirm Email" 
+                className="hidden"
+                aria-hidden="true"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+              <input 
+                type="text" 
+                name="website"
+                value={formData.website}
+                onChange={handleChange}
+                placeholder="Website" 
+                className="hidden"
+                aria-hidden="true"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+              
               <input 
                 type="text" 
                 name="name"
@@ -78,6 +134,7 @@ export default function Contact() {
                 placeholder="Name" 
                 className="w-full bg-transparent border-b border-[#2C2C2C]/20 py-4 focus:outline-none focus:border-[#2C2C2C] transition-colors"
                 required
+                autoComplete="name"
               />
               <input 
                 type="email" 
@@ -87,6 +144,7 @@ export default function Contact() {
                 placeholder="Email" 
                 className="w-full bg-transparent border-b border-[#2C2C2C]/20 py-4 focus:outline-none focus:border-[#2C2C2C] transition-colors"
                 required
+                autoComplete="email"
               />
               <textarea 
                 name="message"
@@ -96,7 +154,23 @@ export default function Contact() {
                 rows={4}
                 className="w-full bg-transparent border-b border-[#2C2C2C]/20 py-4 focus:outline-none focus:border-[#2C2C2C] transition-colors resize-none"
                 required
+                autoComplete="off"
               ></textarea>
+              
+              {/* Human verification - math question */}
+              <div className="flex items-center space-x-4">
+                <span className="text-sm">What is {mathQuestion.num1} + {mathQuestion.num2}?</span>
+                <input 
+                  type="text" 
+                  name="human_check"
+                  value={formData.human_check}
+                  onChange={handleChange}
+                  placeholder="Answer" 
+                  className="w-20 bg-transparent border-b border-[#2C2C2C]/20 py-2 focus:outline-none focus:border-[#2C2C2C] transition-colors"
+                  required
+                  autoComplete="off"
+                />
+              </div>
               
               {submitStatus === "success" && (
                 <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg">
