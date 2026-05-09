@@ -30,8 +30,11 @@ export default function AdminLogin() {
 
       if (response.ok) {
         console.log("Login successful, redirecting...");
-        // Force a hard redirect to ensure page loads properly
-        window.location.replace("/admin");
+        // Add delay to ensure cookie is set
+        setTimeout(() => {
+          console.log("Redirecting to /admin");
+          window.location.href = "/admin";
+        }, 500);
       } else {
         setError(data.error || "Login failed");
       }

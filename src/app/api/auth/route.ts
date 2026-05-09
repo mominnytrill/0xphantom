@@ -29,6 +29,7 @@ export async function POST(request: NextRequest) {
     }
 
     const token = generateToken({ username })
+    console.log('Generated token:', token)
 
     const response = NextResponse.json(
       { message: 'Login successful' },
@@ -42,6 +43,7 @@ export async function POST(request: NextRequest) {
       maxAge: 7 * 24 * 60 * 60, // 7 days
     })
 
+    console.log('Cookie set in response')
     return response
   } catch (error) {
     console.error('Login error:', error)
