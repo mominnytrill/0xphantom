@@ -1,3 +1,3 @@
 export default {
-  datasourceUrl: "file:./dev.db",
+  datasourceUrl: process.env.DATABASE_URL,
 }
