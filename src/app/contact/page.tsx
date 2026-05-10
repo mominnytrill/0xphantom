@@ -89,7 +89,7 @@ export default function Contact() {
             <div className="space-y-8">
               <div>
                 <p className="text-xs uppercase tracking-widest text-[#D4A373] mb-2">Inquiries</p>
-                <a href="mailto:thecreatedoasis@gmail.com" className="text-3xl hover:italic transition-all">thecreatedoasis@gmail.com</a>
+                <a href="mailto:thecreatedoasis@gmail.com" className="text-3xl hover:italic transition-all text-xs md:text-3xl">thecreatedoasis@gmail.com</a>
               </div>
               
             </div>
