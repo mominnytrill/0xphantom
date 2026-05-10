@@ -62,6 +62,12 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -20 }}
             className="fixed inset-0 bg-[#F5F2ED] z-40 flex flex-col items-center justify-center space-y-8 md:hidden"
           >
+            <button 
+              className="absolute top-4 right-4 text-[#2C2C2C] hover:text-[#D4A373] transition-colors"
+              onClick={() => setIsOpen(false)}
+            >
+              <X size={24} />
+            </button>
             {links.map((link) => (
               <Link
                 key={link.name}

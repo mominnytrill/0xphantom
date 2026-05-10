@@ -89,15 +89,8 @@ export default function Contact() {
             <div className="space-y-8">
               <div>
                 <p className="text-xs uppercase tracking-widest text-[#D4A373] mb-2">Inquiries</p>
-                <a href="mailto:hello@theoasis.art" className="text-3xl hover:italic transition-all">hello@theoasis.art</a>
+                <a href="mailto:createdoasis@gmail.com" className="text-3xl hover:italic transition-all">createdoasis@gmail.com</a>
               </div>
-              <div>
-                <p className="text-xs uppercase tracking-widest text-[#D4A373] mb-2">Social</p>
-                <div className="flex space-x-6 text-xl">
-                  <a href="#" className="hover:text-[#D4A373]">Instagram</a>
-                  <a href="#" className="hover:text-[#D4A373]">Behance</a>
-                  <a href="#" className="hover:text-[#D4A373]">Twitter</a>
-                </div>
               </div>
             </div>
 
