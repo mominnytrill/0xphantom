@@ -89,9 +89,9 @@ export default function Contact() {
             <div className="space-y-8">
               <div>
                 <p className="text-xs uppercase tracking-widest text-[#D4A373] mb-2">Inquiries</p>
-                <a href="mailto:createdoasis@gmail.com" className="text-3xl hover:italic transition-all">createdoasis@gmail.com</a>
+                <a href="mailto:thecreatedoasis@gmail.com" className="text-3xl hover:italic transition-all">thecreatedoasis@gmail.com</a>
               </div>
-              </div>
+              
             </div>
 
             <form onSubmit={handleSubmit} ref={formRef} className="space-y-6">
