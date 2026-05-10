@@ -1,0 +1,62 @@
+<svg width="400" height="500" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background matching website -->
+  <rect width="400" height="500" fill="#F5F2ED"/>
+  
+  <!-- Main content -->
+  <g transform="translate(200, 300)">
+    <!-- The Oasis Title -->
+    <text x="0" y="0" text-anchor="middle" font-family="Cinzel, serif" font-size="48" font-weight="300" fill="#2C2C2C" letter-spacing="-0.05em" line-height="1">THE OASIS</text>
+    
+    <!-- Logo Icon above title -->
+    <g transform="translate(-50, -160)" fill="none" color="#2C2C2C">
+      <!-- Logo from navbar -->
+      <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="2"/>
+      <path d="M30 70C30 70 40 40 50 40C60 40 70 70 70 70" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="50" cy="25" r="8" fill="currentColor"/>
+      <path d="M20 50H25M75 50H80M50 75V80" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    
+    <!-- Project Subtitle -->
+    <text x="0" y="40" text-anchor="middle" font-family="Cinzel, serif" font-size="16" font-weight="400" fill="#D4A373" letter-spacing="0.3em">Art & Design Studio</text>
+    
+    <!-- Features -->
+    <g transform="translate(-120, 100)">
+      <!-- Creative Design -->
+      <text x="0" y="0" text-anchor="middle" font-family="Cinzel, serif" font-size="14" fill="#2C2C2C">Creative Design</text>
+      
+      <!-- Digital Art -->
+      <text x="120" y="0" text-anchor="middle" font-family="Cinzel, serif" font-size="14" fill="#2C2C2C">Digital Art</text>
+      
+      <!-- Modern Gallery -->
+      <text x="240" y="0" text-anchor="middle" font-family="Cinzel, serif" font-size="14" fill="#2C2C2C">Modern Gallery</text>
+    </g>
+    
+    <!-- Tech Stack -->
+    <g transform="translate(-100, 180)">
+      <text x="0" y="0" text-anchor="middle" font-family="Cinzel, serif" font-size="12" fill="#2C2C2C" letter-spacing="0.05em">Built With</text>
+      
+      <!-- Tech badges -->
+      <g transform="translate(0, 30)">
+        <text x="0" y="0" text-anchor="middle" font-family="system-ui" font-size="10" fill="#F5F2ED">Next.js</text>
+      </g>
+      
+      <g transform="translate(80, 30)">
+        <text x="0" y="0" text-anchor="middle" font-family="system-ui" font-size="10" fill="#F5F2ED">React</text>
+      </g>
+      
+      <g transform="translate(160, 30)">
+        <text x="0" y="0" text-anchor="middle" font-family="system-ui" font-size="10" fill="#F5F2ED">TailwindCSS</text>
+      </g>
+      
+      <g transform="translate(0, 60)">
+        <text x="0" y="0" text-anchor="middle" font-family="system-ui" font-size="10" fill="#F5F2ED">Framer Motion</text>
+      </g>
+    </g>
+    
+    <!-- CTA Button -->
+    <g transform="translate(-60, 250)">
+      <text x="0" y="0" text-anchor="middle" font-family="Cinzel, serif" font-size="14" fill="#F5F2ED" letter-spacing="0.05em">View Project</text>
+    </g>
+    
+    </g>
+</svg>
