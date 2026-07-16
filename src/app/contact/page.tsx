@@ -3,6 +3,17 @@
 import { motion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 
+declare global {
+  interface Window {
+    grecaptcha: {
+      ready: (cb: () => void) => void;
+      execute: (siteKey: string, options: { action: string }) => Promise<string>;
+    };
+  }
+}
+
+const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY as string;
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -41,10 +52,24 @@ export default function Contact() {
     setSubmitStatus("idle");
 
     try {
+      // Get a fresh reCAPTCHA v3 token for this submission
+      const recaptchaToken: string = await new Promise((resolve, reject) => {
+        if (!window.grecaptcha) {
+          reject(new Error("reCAPTCHA not loaded"));
+          return;
+        }
+        window.grecaptcha.ready(() => {
+          window.grecaptcha
+            .execute(RECAPTCHA_SITE_KEY, { action: "contact_submit" })
+            .then(resolve)
+            .catch(reject);
+        });
+      });
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, recaptcha_token: recaptchaToken }),
       });
 
       if (response.ok) {
@@ -63,6 +88,7 @@ export default function Contact() {
         setSubmitStatus("error");
       }
     } catch (error) {
+      console.error("Contact form submission error:", error);
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);

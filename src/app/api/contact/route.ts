@@ -26,6 +26,46 @@ function checkRateLimit(ip: string): boolean {
   return true
 }
 
+// Verify Google reCAPTCHA v3 token server-side
+async function verifyRecaptcha(token: string, ip: string): Promise<{ success: boolean; score?: number }> {
+  try {
+    const secretKey = process.env.RECAPTCHA_SECRET_KEY
+    if (!secretKey) {
+      console.error('RECAPTCHA_SECRET_KEY is not set')
+      return { success: false }
+    }
+
+    const params = new URLSearchParams({
+      secret: secretKey,
+      response: token,
+      remoteip: ip,
+    })
+
+    const res = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: params.toString(),
+    })
+
+    const data = await res.json()
+
+    // action should match what we sent from the client ("contact_submit")
+    if (!data.success || data.action !== 'contact_submit') {
+      return { success: false, score: data.score }
+    }
+
+    // score ranges 0.0 (bot) - 1.0 (human); 0.5 is Google's recommended default threshold
+    if (typeof data.score === 'number' && data.score < 0.5) {
+      return { success: false, score: data.score }
+    }
+
+    return { success: true, score: data.score }
+  } catch (error) {
+    console.error('reCAPTCHA verification failed:', error)
+    return { success: false }
+  }
+}
+
 // Content validation - only check for obvious spam
 function validateContent(content: string): boolean {
   // Check for excessive links (more than 1)
@@ -65,7 +105,8 @@ export async function POST(request: NextRequest) {
       website, 
       human_check, 
       form_timestamp, 
-      csrf_token 
+      csrf_token,
+      recaptcha_token
     } = await request.json()
 
     // Honeypot validation - bots will fill these fields
@@ -73,6 +114,23 @@ export async function POST(request: NextRequest) {
       console.log('Bot detected - honeypot fields filled:', { confirm_email, website })
       return NextResponse.json(
         { error: 'Invalid submission' },
+        { status: 400 }
+      )
+    }
+
+    // reCAPTCHA v3 validation
+    if (!recaptcha_token) {
+      return NextResponse.json(
+        { error: 'reCAPTCHA token missing' },
+        { status: 400 }
+      )
+    }
+
+    const recaptchaResult = await verifyRecaptcha(recaptcha_token, ip)
+    if (!recaptchaResult.success) {
+      console.log('reCAPTCHA verification failed:', { score: recaptchaResult.score })
+      return NextResponse.json(
+        { error: 'reCAPTCHA verification failed. Please try again.' },
         { status: 400 }
       )
     }
